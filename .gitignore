@@ -21,3 +21,5 @@ Thumbs.db
 .exe
 server.json
 .mcpregistry_*
+*.mcpb
+.mcpbignore

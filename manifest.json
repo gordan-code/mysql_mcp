@@ -1,0 +1,27 @@
+{
+  "manifest_version": "0.2",
+  "name": "gordan-code-mysql-mcp",
+  "version": "0.1.0",
+  "description": "Read-only MySQL MCP Server for AI Agents",
+  "author": {
+    "name": "gordan-code"
+  },
+  "server": {
+    "type": "python",
+    "entry_point": "mysql_mcp/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "mysql-mcp"],
+      "env": {
+        "MYSQL_HOST": "127.0.0.1",
+        "MYSQL_PORT": "3306",
+        "MYSQL_USER": "",
+        "MYSQL_PASSWORD": "",
+        "MYSQL_DATABASE": "",
+        "READONLY": "true",
+        "MAX_ROWS": "100"
+      }
+    }
+  },
+  "license": "MIT"
+}
