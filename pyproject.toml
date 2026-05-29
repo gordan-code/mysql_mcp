@@ -1,5 +1,5 @@
 [project]
-name = "mysql_mcp"
+name = "gordan-code-mysql-mcp"
 version = "0.1.0"
 description = "Read-only MySQL MCP Server for AI Agents"
 license = "MIT"
@@ -13,6 +13,9 @@ dependencies = [
 
 [project.scripts]
 mysql-mcp = "mysql_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mysql_mcp"]
 
 [build-system]
 requires = ["hatchling"]
