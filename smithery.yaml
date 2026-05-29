@@ -1,0 +1,70 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      MYSQL_HOST:
+        type: string
+        title: MySQL Host
+        description: MySQL server host address
+        default: "127.0.0.1"
+        x-from: { query: "MYSQL_HOST" }
+      MYSQL_PORT:
+        type: integer
+        title: MySQL Port
+        description: MySQL server port
+        default: 3306
+        minimum: 1
+        maximum: 65535
+        x-from: { query: "MYSQL_PORT" }
+      MYSQL_USER:
+        type: string
+        title: MySQL User
+        description: MySQL username
+        x-from: { query: "MYSQL_USER" }
+      MYSQL_PASSWORD:
+        type: string
+        title: MySQL Password
+        description: MySQL password
+        x-from: { query: "MYSQL_PASSWORD" }
+      MYSQL_DATABASE:
+        type: string
+        title: MySQL Database
+        description: MySQL database name
+        x-from: { query: "MYSQL_DATABASE" }
+      MAX_ROWS:
+        type: integer
+        title: Max Rows
+        description: Maximum number of rows to return per query
+        default: 100
+        minimum: 1
+        maximum: 10000
+        x-from: { query: "MAX_ROWS" }
+    additionalProperties: false
+    description: "Read-only MySQL MCP Server configuration"
+  commandFunction: |-
+    (config) => {
+      return {
+        command: "uv",
+        args: ["run", "mysql-mcp"],
+        env: {
+          MYSQL_HOST: config.MYSQL_HOST || "127.0.0.1",
+          MYSQL_PORT: String(config.MYSQL_PORT || 3306),
+          MYSQL_USER: config.MYSQL_USER || "",
+          MYSQL_PASSWORD: config.MYSQL_PASSWORD || "",
+          MYSQL_DATABASE: config.MYSQL_DATABASE || "",
+          READONLY: "true",
+          MAX_ROWS: String(config.MAX_ROWS || 100)
+        }
+      };
+    }
+  exampleConfig:
+    MYSQL_HOST: "127.0.0.1"
+    MYSQL_PORT: 3306
+    MYSQL_USER: "root"
+    MYSQL_PASSWORD: "your_password"
+    MYSQL_DATABASE: "your_database"
+    MAX_ROWS: 100
+build:
+  dockerBuildPath: "."
+  dockerfile: "./Dockerfile"
